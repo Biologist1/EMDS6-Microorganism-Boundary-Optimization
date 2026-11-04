@@ -1,0 +1,52 @@
+{
+  "status": "frozen_before_independent_holdout",
+  "date": "2026-11-04",
+  "study": "EMDS-6 GT-guided boundary path optimization",
+  "data": {
+    "pilot": 10,
+    "development": 21,
+    "audited": 21,
+    "future_candidate_pool": 683,
+    "independent_holdout": 105
+  },
+  "algorithms": [
+    "DP",
+    "Dijkstra",
+    "Hybrid"
+  ],
+  "cost_function": "fixed_Sobel_1_plus_9_times_1_minus_normalized_gradient",
+  "hybrid_corridor_radius_px": 8,
+  "endpoint_protocol": "symmetric_floor_width_v1",
+  "ground_truth_use": "GT-guided A/B and ROI selection; GT boundary used for evaluation",
+  "dp_feasibility": "dx > 0 and abs(dy) <= dx",
+  "primary_quality_metric": "mean nearest GT boundary distance in pixels, averaged along path",
+  "additional_metrics": [
+    "percentage of path pixels within 2 px",
+    "total Sobel path cost",
+    "algorithm feasibility",
+    "severe additional boundary error > 5 px"
+  ],
+  "paired_comparison": "DP, Dijkstra, Hybrid on common geometrically eligible images",
+  "numerical_error_tolerance_px": 0.001,
+  "numerical_cost_tolerance": 0.001,
+  "statistics": {
+    "paired_sign_test": "exclude numerical ties",
+    "bootstrap": "resample 21 classes",
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 2026,
+    "confidence_interval": "percentile 95%"
+  },
+  "limitations": [
+    "Not an automatic mask-free boundary detector",
+    "GT used to choose endpoints and ROI",
+    "No algorithm tuning on independent holdout",
+    "Tracemalloc is not total system RAM"
+  ],
+  "source_sha256": {
+    "src/boundary_algorithms.py": "33775dece82de8697e228a637f68ccf961d2d05cf3afee623de7dca7ee973851",
+    "src/70_prepare_gt_guided_pool.py": "13e8f22ee1e7505cbcb90af7aef11d6bbb6820df1aa188a84f350a4168f9a0a6",
+    "src/71_large_scale_first_pass.py": "f5d294aa6a7080ce92e3072840cb0c5e7b623b9dca4930a946c10a26d4760ece",
+    "outputs/results/emds6_evaluation_manifest_v2.csv": "aa6673d868fa94f335df9d81e9e23e40b9ead1de126f5d6fd2b396cc589f72da",
+    "outputs/results/gt_guided_pool_683_v1.csv": "bf6b04c7948327b4351baf7ba20e2c1607865b53b2597b9f8844b6c9aa847ce9"
+  }
+}
