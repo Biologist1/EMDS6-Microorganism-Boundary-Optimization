@@ -1,0 +1,43 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw datasets
+data/
+
+# Experiment outputs
+# Selected final results will be added separately.
+outputs/
+
+# Large archives
+*.rar
+*.zip
+*.7z
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Editor files
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+
+# Historical source backup
+src/boundary_algorithms_backup.py
