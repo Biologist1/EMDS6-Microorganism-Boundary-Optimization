@@ -6,6 +6,15 @@ A reproducible research project investigating computational
 efficiency, optimization cost, geometric feasibility, and
 boundary fidelity in microscopic images.
 
+## Executive technical summary
+
+**Author:** Dr. Gülsüm Meço  
+**Methods:** Dynamic programming, shortest-path graph search, Sobel-derived costs, corridor-constrained optimization and paired experimental evaluation.
+
+The research compares three path-search algorithms on reference-guided microscopy tasks and evaluates the trade-offs among execution time, Python-tracked memory allocation, path cost and biological boundary fidelity. It includes a large-scale evaluation, a controlled runtime benchmark and an independent holdout. Results below distinguish common geometrically eligible cases from the full evaluation pool.
+
+**Status:** Private research repository; manuscript and public-release packaging in progress. Reported metrics are retained from the documented experiments and are not claims of independent replication.
+
 ## 1. Research Problem
 
 Finding a low-cost path between two points in a microscopic
